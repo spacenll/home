@@ -471,6 +471,50 @@
    "fw": 1280,
    "fh": 947
   },
+   {
+   "cat": "publications",
+   "type": "image",
+   "alt": "تصميم منشورات سوشيال ميديا رقم 1",
+   "thumb": "assets/media/img/publications-01.jpeg",
+   "full": "assets/media/img/publications-01.jpeg",
+   "w": 720,
+   "h": 540,
+   "fw": 1600,
+   "fh": 1200
+  },
+     {
+   "cat": "publications",
+   "type": "image",
+   "alt": "تصميم منشورات سوشيال ميديا رقم 1",
+   "thumb": "assets/media/img/publications-02.jpeg",
+   "full": "assets/media/img/publications-02.jpeg",
+   "w": 720,
+   "h": 540,
+   "fw": 1600,
+   "fh": 1200
+  },
+     {
+   "cat": "publications",
+   "type": "image",
+   "alt": "تصميم منشورات سوشيال ميديا رقم 1",
+   "thumb": "assets/media/img/publications-03.jpeg",
+   "full": "assets/media/img/publications-03.jpeg",
+   "w": 720,
+   "h": 540,
+   "fw": 1600,
+   "fh": 1200
+  },
+     {
+   "cat": "publications",
+   "type": "image",
+   "alt": "تصميم منشورات سوشيال ميديا رقم 1",
+   "thumb": "assets/media/img/publications-04.jpeg",
+   "full": "assets/media/img/publications-04.jpeg",
+   "w": 720,
+   "h": 540,
+   "fw": 1600,
+   "fh": 1200
+  },
   {
    "cat": "publications",
    "type": "image",
