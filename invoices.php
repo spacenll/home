@@ -1,5 +1,7 @@
 <?php
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS'])]);
 session_start();
+header('X-Robots-Tag: noindex, nofollow');
 
 // تحقق من الجلسة
 if (!isset($_SESSION['authenticated']) || $_SESSION['authenticated'] !== true) {
@@ -8,13 +10,14 @@ if (!isset($_SESSION['authenticated']) || $_SESSION['authenticated'] !== true) {
 }
 
 $invoicesDir = __DIR__ . '/INVOICES';
-$files = scandir($invoicesDir);
+$files = is_dir($invoicesDir) ? array_values(array_diff(scandir($invoicesDir), ['.', '..'])) : [];
 ?>
 
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
     <title>قائمة الفواتير</title>
     <style>
         body {
@@ -47,12 +50,15 @@ $files = scandir($invoicesDir);
 <body>
 
 <h2>📄 قائمة الفواتير</h2>
+<p style="text-align:center"><a href="logout.php">تسجيل الخروج</a></p>
 <ul>
 <?php
 foreach ($files as $file) {
-    if ($file === '.' || $file === '..') continue;
-    echo "<li><a href='https://spacenll.site/INVOICES/$file' target='_blank'>$file</a></li>";
+    $name = htmlspecialchars($file, ENT_QUOTES, 'UTF-8');
+    $url  = 'https://spacenll.site/INVOICES/' . rawurlencode($file);
+    echo "<li><a href=\"{$url}\" target=\"_blank\" rel=\"noopener noreferrer\">{$name}</a></li>";
 }
+if (!$files) { echo '<li>لا توجد فواتير حالياً.</li>'; }
 ?>
 </ul>
 

@@ -1,3 +1,9 @@
 User-agent: *
-Disallow:
-sitemap: https://spacenll.com/sitemap.xml
+Allow: /
+Disallow: /login.php
+Disallow: /check_login.php
+Disallow: /invoices.php
+Disallow: /logout.php
+Disallow: /notes.html
+
+Sitemap: https://spacenll.com/sitemap.xml
