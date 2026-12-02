@@ -60,9 +60,60 @@
   window.addEventListener('resize', updateScrollUI, { passive: true });
   updateScrollUI();
 
-  /* Reveal on entry, preserving a readable page for reduced-motion users. */
-  const revealNodes = $$('[data-reveal]');
-  revealNodes.forEach((node, index) => node.style.setProperty('--reveal-delay', `${Math.min(index % 5, 4) * 65}ms`));
+  /* Kinetic typography: stagger individual words while preserving semantic text. */
+  const wrapKineticWords = element => {
+    if (!element || element.dataset.kineticReady === 'true') return;
+    const accessibleText = element.textContent.replace(/\s+/g, ' ').trim();
+    if (!accessibleText) return;
+    element.dataset.kinetic = 'true';
+    element.setAttribute('aria-label', accessibleText);
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) {
+      if (walker.currentNode.nodeValue.trim()) textNodes.push(walker.currentNode);
+    }
+    let wordIndex = 0;
+    textNodes.forEach(textNode => {
+      const parts = textNode.nodeValue.split(/(\s+)/);
+      const fragment = document.createDocumentFragment();
+      parts.forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          fragment.appendChild(document.createTextNode(part));
+          return;
+        }
+        const word = document.createElement('span');
+        word.className = 'kinetic-word';
+        word.style.setProperty('--word-order', wordIndex++);
+        word.setAttribute('aria-hidden', 'true');
+        word.textContent = part;
+        fragment.appendChild(word);
+      });
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+    element.dataset.kineticReady = 'true';
+  };
+  $$('.hero-copy h1,.section-heading h2,.contact-inner h2,.service-card h3,.journey-step h3').forEach(wrapKineticWords);
+
+  /* Reveal presets make each content type enter with its own depth and direction. */
+  const prepareRevealNodes = (root = document) => {
+    const nodes = $$('[data-reveal]', root);
+    nodes.forEach((node, index) => {
+      node.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 82}ms`);
+      if (node.dataset.motion) return;
+      let motion = 'rise';
+      if (node.classList.contains('hero-copy')) motion = 'from-right';
+      else if (node.classList.contains('hero-visual')) motion = 'zoom';
+      else if (node.classList.contains('section-heading') || node.classList.contains('contact-inner')) motion = 'soft';
+      else if (node.classList.contains('service-card')) motion = 'depth';
+      else if (node.classList.contains('project-card')) motion = 'zoom';
+      else if (node.classList.contains('journey-step')) motion = 'step';
+      else if (node.classList.contains('work-toolbar')) motion = 'from-left';
+      node.dataset.motion = motion;
+    });
+    return nodes;
+  };
+  const revealNodes = prepareRevealNodes();
   if (!reduceMotion && 'IntersectionObserver' in window) {
     document.body.classList.add('motion-ready');
     const revealObserver = new IntersectionObserver(entries => {
@@ -113,6 +164,7 @@
       navLinks.forEach(link => link.removeAttribute('aria-current'));
       const activeLink = linkById.get(visible.target.id);
       activeLink?.setAttribute('aria-current', 'page');
+      $$('[data-route]').forEach(section => section.classList.toggle('route-active', section === visible.target));
     }, { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.12, 0.25, 0.5] });
     $$('[data-route]').forEach(section => routeObserver.observe(section));
   }
@@ -161,7 +213,12 @@
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
     });
-    const freshReveal = $$('.project-card[data-reveal]', workGrid);
+    const freshReveal = prepareRevealNodes(workGrid);
+    workGrid.classList.remove('category-arrive');
+    if (!reduceMotion) {
+      void workGrid.offsetWidth;
+      workGrid.classList.add('category-arrive');
+    }
     if (!reduceMotion && 'IntersectionObserver' in window && document.body.classList.contains('motion-ready')) {
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
