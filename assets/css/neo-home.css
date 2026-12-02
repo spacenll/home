@@ -72,7 +72,7 @@ body.neo-home{margin:0;min-height:100%;overflow-x:clip;background:var(--neo-bg);
 .hero-kicker i{width:7px;height:7px;border-radius:50%;background:var(--neo-pink);box-shadow:0 0 14px var(--neo-pink)}
 .hero-kicker b{font-size:10px;color:#707b9d;font-weight:500;direction:ltr}
 .hero-copy h1{font-size:clamp(44px,6.2vw,82px);line-height:1.23;font-weight:700;letter-spacing:-.045em;text-wrap:balance;max-width:690px}
-.hero-copy h1 em,.section-heading h2 em,.contact-inner h2 em{font-style:normal;background:linear-gradient(95deg,var(--neo-cyan) 0%,#a8abff 42%,var(--neo-pink) 91%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 7px 24px rgba(112,131,255,.13))}
+.hero-copy h1 em,.section-heading h2 em,.contact-inner h2 em{font-style:normal;background:linear-gradient(95deg,var(--neo-cyan) 0%,#a8abff 42%,var(--neo-pink) 91%);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 7px 24px rgba(112,131,255,.13))}
 .hero-desc{max-width:490px;color:#b0b6cd;font-size:14px;line-height:2;margin-top:20px}
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:29px}
 .neo-btn{min-height:49px;padding:0 21px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:600;transition:transform .28s var(--neo-ease),box-shadow .3s,background .25s,border-color .25s}
@@ -209,7 +209,7 @@ body.neo-home{margin:0;min-height:100%;overflow-x:clip;background:var(--neo-bg);
 .process-section{background:linear-gradient(180deg,#0a0d1e,#0a0b1a);padding-bottom:145px}
 .process-heading{margin-bottom:60px}
 .journey-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;position:relative;direction:rtl}
-.journey-track::before{content:"";position:absolute;top:27px;right:16.5%;left:16.5%;height:1px;background:linear-gradient(90deg,rgba(255,91,170,.28),rgba(155,123,255,.65),rgba(81,230,245,.6));box-shadow:0 0 15px rgba(113,124,255,.2)}
+.journey-track::before{content:"";position:absolute;top:27px;right:0%;left:0%;height:1px;background:linear-gradient(90deg,rgba(255,91,170,.28),rgba(155,123,255,.65),rgba(81,230,245,.6));box-shadow:0 0 15px rgba(113,124,255,.2)}
 .journey-step{position:relative;padding-top:58px}
 .step-index{position:absolute;top:0;left:0;color:#697695;font:9px Arial,sans-serif;letter-spacing:.15em;direction:ltr}
 .step-dot{position:absolute;top:16px;right:0;width:23px;height:23px;display:grid;place-items:center;border:1px solid rgba(81,230,245,.48);border-radius:50%;background:#0b1022;box-shadow:0 0 0 6px rgba(81,230,245,.04),0 0 18px rgba(81,230,245,.08)}
@@ -423,3 +423,116 @@ body.neo-home{margin:0;min-height:100%;overflow-x:clip;background:var(--neo-bg);
   .neo-home.motion-ready [data-reveal]{opacity:1!important;transform:none!important}
 }
 @media (min-width:1500px){.neo-wrap{max-width:1280px}.hero-visual{height:620px}}
+
+/* =========================================================
+   SPACENLL MOTION EDITION — kinetic typography & cinematic sections
+   Additive layer: preserves the existing palette, layout and content.
+   ========================================================= */
+:root{
+  --motion-ease:cubic-bezier(.16,1,.3,1);
+  --motion-pink:rgba(255,91,170,.22);
+  --motion-violet:rgba(168,171,255,.20);
+}
+
+/* Animated atmosphere */
+.hero-scanline{animation:scanline-drift 18s linear infinite;will-change:background-position}
+.hero-noise{animation:noise-breathe 7s ease-in-out infinite alternate}
+.visual-ring.ring-one{animation:ring-orbit-one 24s ease-in-out infinite}
+.visual-ring.ring-two{animation:ring-orbit-two 30s ease-in-out infinite}
+@keyframes scanline-drift{to{background-position:0 240px}}
+@keyframes noise-breathe{from{opacity:.12}to{opacity:.25}}
+@keyframes ring-orbit-one{0%,100%{transform:rotate(-27deg) rotateX(62deg) translateZ(-35px)}50%{transform:rotate(-17deg) rotateX(62deg) translateZ(-35px)}}
+@keyframes ring-orbit-two{0%,100%{transform:rotate(19deg) rotateX(68deg) translateZ(-70px)}50%{transform:rotate(31deg) rotateX(68deg) translateZ(-70px)}}
+
+/* Words rise in sequence after their parent section enters view. */
+.kinetic-word{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity,filter}
+.neo-home.motion-ready [data-reveal].is-in [data-kinetic] .kinetic-word{
+  opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0);
+  transition:opacity .72s var(--motion-ease),transform .82s var(--motion-ease),filter .72s var(--motion-ease);
+  transition-delay:calc(var(--word-order,0) * 58ms + 120ms)
+}
+.neo-home.motion-ready [data-kinetic] .kinetic-word{opacity:0;transform:translate3d(0,.72em,0) rotateX(-72deg);filter:blur(7px)}
+.hero-copy h1 em,.section-heading h2 em,.contact-inner h2 em{background-size:220% 100%;animation:gradient-flow 7s ease-in-out infinite alternate}
+@keyframes gradient-flow{0%{background-position:0% 50%;filter:drop-shadow(0 7px 22px rgba(112,131,255,.10))}100%{background-position:100% 50%;filter:drop-shadow(0 8px 26px rgba(255,91,170,.22))}}
+
+/* Different cinematic entrances for different content types. */
+.neo-home.motion-ready [data-reveal][data-motion="from-right"]{opacity:0;transform:translate3d(58px,0,0) rotateY(-8deg);filter:blur(8px)}
+.neo-home.motion-ready [data-reveal][data-motion="from-left"]{opacity:0;transform:translate3d(-58px,0,0) rotateY(8deg);filter:blur(8px)}
+.neo-home.motion-ready [data-reveal][data-motion="zoom"]{opacity:0;transform:translate3d(0,28px,0) scale(.88) rotateX(7deg);filter:blur(10px)}
+.neo-home.motion-ready [data-reveal][data-motion="depth"]{opacity:0;transform:translate3d(0,46px,-70px) rotateX(13deg) scale(.94);filter:blur(8px)}
+.neo-home.motion-ready [data-reveal][data-motion="soft"]{opacity:0;transform:translate3d(0,24px,0) scale(.97);filter:blur(12px)}
+.neo-home.motion-ready [data-reveal][data-motion="step"]{opacity:0;transform:translate3d(0,35px,0) rotateX(9deg);filter:blur(6px)}
+.neo-home.motion-ready [data-reveal][data-motion].is-in{opacity:1;transform:none;filter:none}
+.neo-home.motion-ready .hero-visual[data-reveal][data-motion="zoom"]{transform:translate3d(0,28px,0) scale(.88) rotateX(7deg) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.neo-home.motion-ready .hero-visual[data-reveal][data-motion="zoom"].is-in{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.neo-home.motion-ready .service-card[data-reveal][data-motion="depth"].is-in,
+.neo-home.motion-ready .project-card[data-reveal][data-motion="zoom"].is-in{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.neo-home.motion-ready .service-card[data-motion="depth"].is-in:hover{transform:translateY(-9px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.neo-home.motion-ready .project-card[data-motion="zoom"].is-in:hover{transform:translateY(-8px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+
+/* Active section gets a subtle light sweep, not an intrusive overlay. */
+.neo-section::after{content:"";position:absolute;z-index:-1;top:-190px;right:-15%;width:min(62vw,700px);height:360px;border-radius:50%;pointer-events:none;opacity:0;transform:translate3d(70px,0,0) scale(.82);background:radial-gradient(ellipse,var(--motion-violet),rgba(255,91,170,.07) 36%,transparent 70%);filter:blur(18px);transition:opacity 1s ease,transform 1.3s var(--motion-ease)}
+.neo-section.route-active::after{opacity:.8;transform:translate3d(0,0,0) scale(1)}
+.contact-section::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--neo-pink),var(--neo-violet),var(--neo-cyan),transparent);background-size:200% 100%;animation:contact-beam 8s linear infinite}
+@keyframes contact-beam{to{background-position:200% 0}}
+
+/* Service cards feel like moving glass panels. */
+.service-card{backface-visibility:hidden;transition:transform .72s var(--motion-ease),border-color .4s,box-shadow .5s,background .5s}
+.service-card::before{transition:opacity .45s}
+.service-card:hover{transform:translateY(-9px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));box-shadow:0 30px 65px rgba(0,0,0,.38),0 0 34px rgba(168,171,255,.10)}
+.service-icon{transition:transform .75s var(--motion-ease),box-shadow .4s,border-color .4s}
+.service-card:hover .service-icon{transform:translateY(-4px) rotate(-8deg) scale(1.08);box-shadow:0 12px 28px rgba(255,91,170,.12),inset 0 0 18px rgba(168,171,255,.12)}
+.service-featured .feature-orbit{animation:orbit-pulse 9s ease-in-out infinite}
+@keyframes orbit-pulse{0%,100%{transform:rotateX(68deg) rotateZ(0);opacity:.55}50%{transform:rotateX(68deg) rotateZ(22deg);opacity:1}}
+
+/* Portfolio cards arrive in a cascade and respond more deeply on hover. */
+.work-grid.category-arrive .project-card{animation:project-arrive .78s var(--motion-ease) both;animation-delay:calc(var(--reveal-delay,0ms) + 40ms)}
+@keyframes project-arrive{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:blur(0)}}
+.project-card{transition:transform .62s var(--motion-ease),border-color .35s,box-shadow .45s}
+.project-card:hover{transform:translateY(-8px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));box-shadow:0 30px 58px rgba(0,0,0,.38),0 0 28px rgba(255,91,170,.07)}
+.project-open img{transition:transform .9s var(--motion-ease),filter .55s}
+.project-card:hover .project-open img{transform:scale(1.075);filter:saturate(1.2) contrast(1.04)}
+.work-tab{position:relative;overflow:hidden}
+.work-tab::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.12),transparent 75%);transform:translateX(-120%);transition:transform .7s var(--motion-ease);pointer-events:none}
+.work-tab:hover::after,.work-tab.is-active::after{transform:translateX(120%)}
+
+/* Journey line lights up as its steps appear. */
+.journey-track::before{background-size:220% 100%;animation:route-flow 8s linear infinite}
+@keyframes route-flow{to{background-position:220% 0}}
+.step-dot{transition:box-shadow .6s,border-color .6s,transform .6s}
+.journey-step.is-in .step-dot{border-color:rgba(255,91,170,.72);box-shadow:0 0 0 8px rgba(255,91,170,.06),0 0 24px rgba(168,171,255,.25);transform:scale(1.08)}
+.step-dot i{animation:step-beat 2.8s ease-in-out infinite}
+@keyframes step-beat{0%,100%{transform:scale(.8);box-shadow:0 0 5px var(--neo-cyan)}50%{transform:scale(1.6);box-shadow:0 0 16px var(--neo-pink);background:var(--neo-pink)}}
+
+/* Buttons get a moving gradient sheen and a soft magnetic lift. */
+.neo-btn-primary,.header-cta{background-size:180% 180%;animation:button-gradient 8s ease-in-out infinite alternate}
+@keyframes button-gradient{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.neo-btn-primary{position:relative;overflow:hidden}
+.neo-btn-primary::after{content:"";position:absolute;inset:-40% auto -40% -35%;width:22%;transform:translateX(-180%) skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transition:transform .85s var(--motion-ease);pointer-events:none}
+.neo-btn-primary:hover::after{transform:translateX(720%) skewX(-22deg)}
+.header-cta:hover,.neo-btn:hover{filter:saturate(1.12) brightness(1.05)}
+
+/* Floating social and back-to-top controls stay calm and responsive. */
+.footer-socials a{transition:background .35s,color .35s,border-color .35s,transform .45s var(--motion-ease),box-shadow .35s}
+.footer-socials a:hover{transform:translateY(-5px) rotate(-5deg) scale(1.08);box-shadow:0 10px 24px rgba(255,91,170,.12)}
+.floating-wa{animation:wa-breathe 4.5s ease-in-out infinite}
+@keyframes wa-breathe{0%,100%{box-shadow:0 10px 32px rgba(31,202,129,.2)}50%{box-shadow:0 12px 40px rgba(31,202,129,.38),0 0 0 7px rgba(31,202,129,.05)}}
+
+/* Tighter timing on narrow screens; no hover-only animation required. */
+@media (max-width:800px){
+  .neo-home.motion-ready [data-reveal][data-motion="from-right"]{transform:translate3d(25px,0,0)}
+  .neo-home.motion-ready [data-reveal][data-motion="from-left"]{transform:translate3d(-25px,0,0)}
+  .neo-home.motion-ready [data-reveal][data-motion="depth"]{transform:translate3d(0,28px,0) scale(.97)}
+  .neo-section::after{width:90vw;right:-35%;opacity:0}
+  .neo-section.route-active::after{opacity:.55}
+}
+@media (hover:none){
+  .service-card:hover{transform:none}
+  .project-card:hover{transform:none}
+  .neo-btn-primary::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-scanline,.hero-noise,.visual-ring,.marquee-track,.service-featured .feature-orbit,.journey-track::before,.step-dot i,.floating-wa,.neo-btn-primary,.header-cta{animation:none!important}
+  .neo-home.motion-ready [data-reveal][data-motion],.neo-home.motion-ready [data-kinetic] .kinetic-word{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .service-card,.project-card,.project-open img{transition:none!important}
+}
